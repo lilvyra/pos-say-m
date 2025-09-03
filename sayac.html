@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>POS Sayım</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #e3f0ff 0%, #b3c6e6 50%, #5a8dee 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 50px;
+        }
+        h1 {
+            color: #2d3a4b;
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+        }
+        .counter-group {
+            background: #f8fbff;
+            border-radius: 16px;
+            box-shadow: 0 4px 16px rgba(90, 141, 238, 0.10);
+            padding: 32px 44px;
+            margin-bottom: 28px;
+            width: 340px;
+            text-align: center;
+            border: 2px solid #b3c6e6;
+        }
+        .counter-label {
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 12px;
+            color: #5a8dee;
+            letter-spacing: 1px;
+        }
+        .counter-value {
+            font-size: 2.7em;
+            margin: 18px 0;
+            color: #2d3a4b;
+        }
+        .counter-buttons button {
+            font-size: 1em;
+            padding: 9px 20px;
+            margin: 0 7px;
+            border: none;
+            border-radius: 8px;
+            background: #5a8dee;
+            color: #fff;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+        .counter-buttons button:hover {
+            background: #2d3a4b;
+        }
+    </style>
+</head>
+<body>
+    <h1>POS Sayım</h1>
+    <div class="counter-group">
+        <div class="counter-label">Visa</div>
+        <div id="visa-counter" class="counter-value">0</div>
+        <div class="counter-buttons">
+            <button onclick="decrease('visa')">Azalt</button>
+            <button onclick="increase('visa')">Arttır</button>
+            <button onclick="reset('visa')">Sıfırla</button>
+        </div>
+    </div>
+    <div class="counter-group">
+        <div class="counter-label">Master</div>
+        <div id="master-counter" class="counter-value">0</div>
+        <div class="counter-buttons">
+            <button onclick="decrease('master')">Azalt</button>
+            <button onclick="increase('master')">Arttır</button>
+            <button onclick="reset('master')">Sıfırla</button>
+        </div>
+    </div>
+    <div class="counter-group">
+        <div class="counter-label">Amex</div>
+        <div id="amex-counter" class="counter-value">0</div>
+        <div class="counter-buttons">
+            <button onclick="decrease('amex')">Azalt</button>
+            <button onclick="increase('amex')">Arttır</button>
+            <button onclick="reset('amex')">Sıfırla</button>
+        </div>
+    </div>
+
+    <script>
+        const counts = {
+            visa: 0,
+            master: 0,
+            amex: 0
+        };
+
+        function updateCounter(type) {
+            document.getElementById(type + '-counter').textContent = counts[type];
+        }
+
+        function increase(type) {
+            counts[type]++;
+            updateCounter(type);
+        }
+
+        function decrease(type) {
+            counts[type]--;
+            updateCounter(type);
+        }
+
+        function reset(type) {
+            counts[type] = 0;
+            updateCounter(type);
+        }
+    </script>
+</body>
+</html>
